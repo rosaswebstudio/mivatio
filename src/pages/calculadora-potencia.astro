@@ -9,7 +9,7 @@
 import Layout from '../layouts/Layout.astro';
 import {
   APARATOS, ESCALONES, COSTE_KW_ANUAL, COSTE_KW_ANUAL_CON_IMPUESTOS,
-  PUNTA_ANUAL, VALLE_ANUAL, ANIO_DATOS,
+  PUNTA_ANUAL, VALLE_ANUAL, ANIO_DATOS, FUENTE_PEAJES, FUENTE_CARGOS,
 } from '../lib/potencia.js';
 
 const eur = (n: number) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
@@ -186,7 +186,8 @@ const card = 'rounded-2xl border border-borde bg-superficie p-4';
           <p class="mt-2 text-xs leading-relaxed text-tenue">
             Calculado con el término de potencia del peaje 2.0TD de {ANIO_DATOS}: {num(PUNTA_ANUAL, 4)} €/kW
             al año en punta y {num(VALLE_ANUAL, 4)} €/kW en valle, suponiendo la misma potencia en los
-            dos periodos, más el impuesto eléctrico (5,11%) y el IVA (21%).
+            dos periodos, más el impuesto eléctrico (5,11%) y el IVA (21%). En Canarias, Ceuta y
+            Melilla no se paga IVA, así que allí sale más barato.
           </p>
         </section>
 
@@ -223,8 +224,7 @@ const card = 'rounded-2xl border border-borde bg-superficie p-4';
         <footer class="px-4 pt-10 pb-8">
           <p class="text-xs leading-relaxed text-tenue">
             Término de potencia del peaje 2.0TD de {ANIO_DATOS}: peajes de transporte y distribución
-            de la Resolución de la CNMC de 18 de diciembre de 2025, y cargos de la Orden
-            TED/1524/2025, de 23 de diciembre. Los vatios de los aparatos son valores típicos y
+            de la {FUENTE_PEAJES}, y cargos de la {FUENTE_CARGOS}. Los vatios de los aparatos son valores típicos y
             orientativos. Página informativa: para cambiar tu potencia habla con tu comercializadora.
           </p>
           <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">

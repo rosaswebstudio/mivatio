@@ -35,7 +35,7 @@ const siteUrl = (Astro.site ?? new URL('https://mivatio.es')).href.replace(/\/$/
 const faqs = [
   {
     q: '¿Cuánto se descuenta con el bono social?',
-    a: `Un ${pct(DESCUENTOS.vulnerable)} de la factura para el consumidor vulnerable y un ${pct(DESCUENTOS.severo)} para el vulnerable severo. Son porcentajes extraordinarios: el Real Decreto-ley 7/2026 los prorrogó para todo ${ANIO_DATOS}, con la previsión de ir bajando hacia el régimen permanente (25% y 40%). El descuento se aplica sobre el PVPC, no sobre cualquier tarifa.`,
+    a: `Un ${pct(DESCUENTOS.vulnerable)} de la factura para el consumidor vulnerable y un ${pct(DESCUENTOS.severo)} para el vulnerable severo. Son porcentajes extraordinarios: el Real Decreto-ley 49/2026 los mantiene hasta el 31 de enero de 2027, con la previsión de ir bajando hacia el régimen permanente (25% y 40%). El descuento se aplica sobre el PVPC, no sobre cualquier tarifa.`,
   },
   {
     q: '¿Qué requisitos hay además de la renta?',
@@ -268,7 +268,8 @@ const etiqueta = 'text-xs font-semibold uppercase tracking-wide text-tenue';
           <p class="text-xs leading-relaxed text-tenue">
             Umbrales del artículo 3 del Real Decreto 897/2017, de 6 de octubre, en su texto
             consolidado, con el IPREM de 14 pagas de {ANIO_DATOS} ({eur(IPREM_14)}). Porcentajes de
-            descuento prorrogados por el Real Decreto-ley 7/2026, de 20 de marzo. Página
+            descuento prorrogados hasta el 31 de enero de 2027 por el Real Decreto-ley 49/2026, de 21 de
+            diciembre. Página
             informativa: no tramitamos el bono social ni podemos resolver tu solicitud, que se
             presenta ante tu comercializadora de referencia.
           </p>
