@@ -3,6 +3,7 @@ import GuiaLayout from '../../layouts/GuiaLayout.astro';
 import {
   TERMINO_POTENCIA, PUNTA_ANUAL, VALLE_ANUAL, COSTE_KW_ANUAL,
   COSTE_KW_ANUAL_CON_IMPUESTOS, IMPUESTO_ELECTRICO, IVA, ANIO_DATOS,
+  FUENTE_PEAJES, FUENTE_CARGOS,
 } from '../../lib/potencia.js';
 import { TERMINO_ENERGIA, REGULADO_KWH } from '../../lib/regulados.js';
 
@@ -201,13 +202,14 @@ const ejTotal = ejAntesIva + ejIva;
     </li>
     <li>
       <strong>Impuesto especial sobre la electricidad.</strong> Un {pct(IMPUESTO_ELECTRICO)} % que se
-      aplica sobre la suma de potencia y energía, antes del IVA. Entre 2021 y 2024 estuvo rebajado de
-      forma temporal por la crisis de precios.
+      aplica sobre la suma de potencia y energía, antes del IVA. Estuvo rebajado de forma temporal entre
+      2021 y 2024, y otra vez del 22 de marzo al 31 de mayo de 2026.
     </li>
     <li>
       <strong>IVA.</strong> El tipo general del {pct(IVA)} % sobre todo lo anterior, incluido el
       impuesto eléctrico y el alquiler del contador. También tuvo tipos reducidos temporales en
-      aquellos años.
+      esas fechas. En Canarias se paga IGIC en su lugar (0 % en viviendas de hasta 10 kW), y en Ceuta
+      y Melilla, IPSI (1 %).
     </li>
   </ul>
 
@@ -332,12 +334,10 @@ const ejTotal = ejAntesIva + ejIva;
     <h2>Fuentes</h2>
     <ul>
       <li>
-        Peajes de transporte y distribución {ANIO_DATOS}: Resolución de 18 de diciembre de 2025 de la
-        CNMC (BOE-A-2025-26348), anexo I.
+        Peajes de transporte y distribución {ANIO_DATOS}: {FUENTE_PEAJES}, anexo I.
       </li>
       <li>
-        Cargos del sistema eléctrico {ANIO_DATOS}: Orden TED/1524/2025, de 23 de diciembre
-        (BOE-A-2025-26705). La tarifa 2.0TD es el segmento tarifario 1 de esas tablas.
+        Cargos del sistema eléctrico {ANIO_DATOS}: {FUENTE_CARGOS}. La tarifa 2.0TD es el segmento tarifario 1 de esas tablas.
       </li>
       <li>Precios horarios del PVPC: API pública REData/ESIOS de Red Eléctrica de España.</li>
     </ul>

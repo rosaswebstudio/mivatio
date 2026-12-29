@@ -1,6 +1,6 @@
 ---
 import GuiaLayout from '../../layouts/GuiaLayout.astro';
-import { TRAMOS, REGULADO_KWH, ANIO_DATOS } from '../../lib/regulados.js';
+import { TRAMOS, REGULADO_KWH, ANIO_DATOS, FUENTE_PEAJES, FUENTE_CARGOS } from '../../lib/regulados.js';
 
 const cent = (n: number) =>
   (n * 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -178,8 +178,7 @@ const veces = (REGULADO_KWH.punta / REGULADO_KWH.valle).toLocaleString('es-ES', 
         peajes de transporte y distribución de electricidad.
       </li>
       <li>
-        Valores de peajes y cargos {ANIO_DATOS}: Resolución de 18 de diciembre de 2025 de la CNMC
-        (BOE-A-2025-26348) y Orden TED/1524/2025, de 23 de diciembre (BOE-A-2025-26705).
+        Valores de peajes y cargos {ANIO_DATOS}: {FUENTE_PEAJES} y {FUENTE_CARGOS}.
       </li>
     </ul>
   </div>
