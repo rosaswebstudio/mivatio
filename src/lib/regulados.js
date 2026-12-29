@@ -1,38 +1,13 @@
 // Peajes y cargos del TÉRMINO DE ENERGÍA en la tarifa 2.0TD (la de los hogares).
 //
-// Complementa a potencia.js, que tiene los del término de potencia. Mismo criterio: las
-// cifras salen de la fuente primaria, no de un comparador.
-//
-//   1. PEAJES de transporte y distribución -> los fija la CNMC.
-//      Resolución de 18 de diciembre de 2025 (BOE-A-2025-26348), anexo I, apartado 1.b.
-//      2.0 TD, €/kWh:
-//        P1 punta = 0,004576 (transporte) + 0,028685 (distribución) = 0,033261
-//        P2 llano = 0,002195 + 0,014214 = 0,016409
-//        P3 valle = 0,000004 + 0,000073 = 0,000077
-//      Comprobación cruzada: el término de POTENCIA de ese mismo anexo da 23,324952 y
-//      0,443770 €/kW año, que es exactamente lo que ya había verificado potencia.js por
-//      separado. Si dos lecturas independientes del mismo anexo cuadran al decimal, la
-//      tabla de energía sale de donde dice.
-//
-//   2. CARGOS del sistema eléctrico -> los fija el Ministerio.
-//      Orden TED/1524/2025, de 23 de diciembre (BOE-A-2025-26705), tabla "Término de
-//      energía de los cargos (euros/kWh)", SEGMENTO TARIFARIO 1, que es el 2.0TD.
-//        P1 = 0,064292 | P2 = 0,012858 | P3 = 0,003215
-//      Se reconoce el segmento porque solo tiene tres periodos de energía (los demás
-//      llegan a seis) y porque guarda la proporción exacta 5:1 entre punta y llano y 4:1
-//      entre llano y valle, que es como está construida esa tabla.
-//
-// ACTUALIZAR CADA ENERO, a la vez que potencia.js: los dos documentos salen en la
-// segunda quincena de diciembre.
+// Complementa a potencia.js, que tiene los del término de potencia. Las cifras de cada año,
+// con su referencia del BOE, están en tarifas.js.
+import { ANIO_DATOS, FUENTE_CARGOS, FUENTE_PEAJES, TARIFA } from './tarifas.js';
 
-export const ANIO_DATOS = 2026;
+export { ANIO_DATOS, FUENTE_CARGOS, FUENTE_PEAJES };
 
 /** €/kWh, sin impuestos. */
-export const TERMINO_ENERGIA = {
-  punta: { peajes: 0.033261, cargos: 0.064292 },
-  llano: { peajes: 0.016409, cargos: 0.012858 },
-  valle: { peajes: 0.000077, cargos: 0.003215 },
-};
+export const TERMINO_ENERGIA = TARIFA.energia;
 
 /** Lo que se suma al precio de la energía en cada periodo, peajes y cargos juntos. */
 export const REGULADO_KWH = {

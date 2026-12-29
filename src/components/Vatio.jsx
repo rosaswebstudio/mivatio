@@ -12,6 +12,17 @@ const GEOS = [
   { id: 'CYM', label: 'Ceuta y Melilla' },
 ];
 
+// Impuesto indirecto de la luz en una vivienda, según la zona. Se suma después del impuesto
+// eléctrico, que es el mismo en toda España. Vigente a 29-12-2026: la rebaja del IVA al 10%
+// acabó el 31-05-2026, por eso ya no se ofrece.
+const IMPUESTOS_ZONA = {
+  PCB: [
+    { id: 'iva', zona: 'Península y Baleares', nombre: 'IVA', tipo: 0.21 },
+    { id: 'igic', zona: 'Canarias', nombre: 'IGIC', tipo: 0 },
+  ],
+  CYM: [{ id: 'ipsi', zona: 'Ceuta y Melilla', nombre: 'IPSI', tipo: 0.01 }],
+};
+
 const APPLIANCES = [
   { id: 'lavadora', label: 'Lavadora', duration: 2, abbr: 'LAV' },
   { id: 'lavavajillas', label: 'Lavavajillas', duration: 2, abbr: 'LVJ' },
@@ -322,7 +333,7 @@ export default function Vatio() {
   const [viewDay, setViewDay] = useState('today');
   const [chartView, setChartView] = useState('chart');
   const [taxesOn, setTaxesOn] = useState(false);
-  const [ivaRate, setIvaRate] = useState(0.21);
+  const [impuestoId, setImpuestoId] = useState('iva');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [now, setNow] = useState(new Date());
   const [cache, setCache] = useState({});
@@ -332,6 +343,8 @@ export default function Vatio() {
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [tomorrowAvailable, setTomorrowAvailable] = useState(null); // null=checking, true, false
   const reqId = useRef(0);
+  const impuestosZona = IMPUESTOS_ZONA[region];
+  const impuesto = impuestosZona.find(i => i.id === impuestoId) || impuestosZona[0];
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 30000);
@@ -445,9 +458,9 @@ export default function Vatio() {
     if (!rawData) return null;
     return rawData.map(d => ({
       hour: d.hour,
-      price: taxesOn ? d.priceRaw * (1 + IE_RATE) * (1 + ivaRate) : d.priceRaw,
+      price: taxesOn ? d.priceRaw * (1 + IE_RATE) * (1 + impuesto.tipo) : d.priceRaw,
     }));
-  }, [rawData, taxesOn, ivaRate]);
+  }, [rawData, taxesOn, impuesto.tipo]);
 
   const stats = useMemo(() => {
     if (!prices || !prices.length) return null;
@@ -653,7 +666,7 @@ export default function Vatio() {
                 className="text-xs mt-4 underline decoration-dotted focus:outline focus:outline-2 rounded"
                 style={{ color: MUTED }}
               >
-                {taxesOn ? `Con impuestos (IVA ${Math.round(ivaRate * 100)}%)` : 'Sin impuestos'} · ajustar
+                {taxesOn ? `Con impuestos (${impuesto.nombre} ${Math.round(impuesto.tipo * 100)}%)` : 'Sin impuestos'} · ajustar
               </button>
 
               {settingsOpen && (
@@ -665,20 +678,21 @@ export default function Vatio() {
                       <SegButton active={taxesOn} onClick={() => setTaxesOn(true)}>Con</SegButton>
                     </div>
                   </div>
-                  {taxesOn && (
+                  {taxesOn && impuestosZona.length > 1 && (
                     <div>
-                      <div className="text-xs mb-1.5" style={{ color: MUTED }}>Tipo de IVA</div>
+                      <div className="text-xs mb-1.5" style={{ color: MUTED }}>Dónde vives</div>
                       <div className="flex gap-1 p-1 rounded-full" style={{ backgroundColor: SURFACE }}>
-                        <SegButton active={ivaRate === 0.21} onClick={() => setIvaRate(0.21)}>21%</SegButton>
-                        <SegButton active={ivaRate === 0.10} onClick={() => setIvaRate(0.10)}>10%</SegButton>
+                        {impuestosZona.map(i => (
+                          <SegButton key={i.id} active={impuesto.id === i.id} onClick={() => setImpuestoId(i.id)}>{i.zona}</SegButton>
+                        ))}
                       </div>
                     </div>
                   )}
                   <p className="text-xs leading-relaxed" style={{ color: MUTED }}>
                     El precio base es el PVPC publicado por Red Eléctrica (REData/ESIOS), antes de impuestos.
-                    Aquí se le suma el impuesto eléctrico (5,11%) y el IVA que elijas. España aplicó un IVA
-                    reducido del 10% de forma temporal en distintos periodos: confirma en tu factura cuál te
-                    aplican. Desde finales de septiembre de 2025 el mercado fija un precio cada 15 minutos,
+                    Aquí se le suma el impuesto eléctrico (5,11%) y el impuesto de tu zona: IVA del 21% en
+                    Península y Baleares, IGIC del 0% en Canarias (vivienda de hasta 10 kW) e IPSI del 1% en
+                    Ceuta y Melilla. Desde finales de septiembre de 2025 el mercado fija un precio cada 15 minutos,
                     pero la factura doméstica se sigue calculando con la media horaria, que es lo que se
                     muestra aquí.
                   </p>

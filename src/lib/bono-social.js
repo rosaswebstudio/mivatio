@@ -14,6 +14,8 @@
 //   - RD-ley 7/2026, de 20 de marzo (BOE-A-2026-6544): prorroga para todo 2026 los
 //     descuentos del 42,5% y 57,5%. OJO: son extraordinarios y con senda decreciente
 //     hacia el régimen permanente del RD 897/2017 (25% y 40%). HAY QUE REVISARLO CADA AÑO.
+//   - RD-ley 49/2026, de 21 de diciembre (BOE-A-2026-26787), art. 17: mantiene esos mismos
+//     descuentos del 1 al 31 de enero de 2027. REVISAR EL 1 DE FEBRERO DE 2027.
 //   - IPREM 2026: 8.400 €/año en 14 pagas (congelado desde 2022 por prórroga
 //     presupuestaria; el de 12 pagas, 7.200 €, NO es el que usa esta norma).
 

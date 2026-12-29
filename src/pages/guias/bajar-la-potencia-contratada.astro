@@ -1,6 +1,6 @@
 ---
 import GuiaLayout from '../../layouts/GuiaLayout.astro';
-import { COSTE_KW_ANUAL, COSTE_KW_ANUAL_CON_IMPUESTOS, ESCALONES, ANIO_DATOS } from '../../lib/potencia.js';
+import { COSTE_KW_ANUAL, COSTE_KW_ANUAL_CON_IMPUESTOS, ESCALONES, ANIO_DATOS, FUENTE_PEAJES, FUENTE_CARGOS } from '../../lib/potencia.js';
 
 const eur = (n: number, dec = 2) =>
   n.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -203,8 +203,8 @@ const escalonesTexto = ESCALONES.slice(0, 8)
     <h2>Fuentes</h2>
     <ul>
       <li>
-        Término de potencia {ANIO_DATOS}: Resolución de 18 de diciembre de 2025 de la CNMC
-        (BOE-A-2025-26348) para los peajes y Orden TED/1524/2025 (BOE-A-2025-26705) para los cargos.
+        Término de potencia {ANIO_DATOS}: {FUENTE_PEAJES} para los peajes y {FUENTE_CARGOS} para los
+        cargos.
       </li>
       <li>
         Límite de un cambio de potencia cada doce meses y derechos de enganche: normativa de

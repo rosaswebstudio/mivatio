@@ -1,34 +1,15 @@
 // Término de potencia del peaje 2.0TD (el de los hogares) y cálculo de la potencia que
 // hace falta contratar.
 //
-// LAS CIFRAS SON OFICIALES Y ESTÁN VERIFICADAS CONTRA LA FUENTE PRIMARIA, no copiadas de
-// un comparador. El término de potencia son dos cosas sumadas:
-//
-//   1. PEAJES de transporte y distribución -> los fija la CNMC.
-//      Resolución de 18 de diciembre de 2025 (RAP/DE/009/25), anexo I.
-//      2.0 TD: P1 = 23,324952 €/kW año | P2 = 0,443770 €/kW año
-//      (esos totales son la suma de transporte 3,233054 + distribución 20,091898, y
-//      0,003283 + 0,440487, comprobado que cuadra al céntimo).
-//
-//   2. CARGOS del sistema eléctrico -> los fija el Ministerio.
-//      Orden TED/1524/2025, de 23 de diciembre (BOE-A-2025-26705), tabla de cargos.
-//      2.0 TD: P1 = 4,379461 €/kW año | P2 = 0,281653 €/kW año
-//
-// OJO CON LA TABLA DE CARGOS: no dice "2.0TD", numera "segmentos tarifarios" del 1 al 5.
-// El 2.0TD es el SEGMENTO 1, no el 2. Se distingue porque es el único con solo dos
-// periodos de potencia (los demás tienen seis), y porque el total en valle que sale
-// coincide con el precio publicado del PVPC. Tomar el segmento 2 da las cifras de la
-// tarifa industrial 3.0TD, casi cuatro veces más caras en valle.
-//
-// ACTUALIZAR CADA ENERO: ambos documentos se publican en la última quincena de diciembre.
+// El término de potencia son dos cosas sumadas: los PEAJES de transporte y distribución, que
+// fija la CNMC, y los CARGOS del sistema eléctrico, que fija el Ministerio. Las cifras de
+// cada año, con su referencia del BOE, están en tarifas.js.
+import { ANIO_DATOS, FUENTE_CARGOS, FUENTE_PEAJES, TARIFA } from './tarifas.js';
 
-export const ANIO_DATOS = 2026;
+export { ANIO_DATOS, FUENTE_CARGOS, FUENTE_PEAJES };
 
-export const TERMINO_POTENCIA = {
-  // €/kW y año, sin impuestos.
-  punta: { peajes: 23.324952, cargos: 4.379461 },
-  valle: { peajes: 0.44377, cargos: 0.281653 },
-};
+/** €/kW y año, sin impuestos. */
+export const TERMINO_POTENCIA = TARIFA.potencia;
 
 export const PUNTA_ANUAL = TERMINO_POTENCIA.punta.peajes + TERMINO_POTENCIA.punta.cargos;
 export const VALLE_ANUAL = TERMINO_POTENCIA.valle.peajes + TERMINO_POTENCIA.valle.cargos;
@@ -38,7 +19,7 @@ export const COSTE_KW_ANUAL = PUNTA_ANUAL + VALLE_ANUAL;
 
 // Impuesto especial sobre la electricidad e IVA general. El impuesto se aplica sobre la
 // suma de potencia y energía, y el IVA sobre todo lo anterior.
-export const IMPUESTO_ELECTRICO = 0.0511;
+export const IMPUESTO_ELECTRICO = 0.0511269632;
 export const IVA = 0.21;
 
 /** El mismo coste, ya con impuestos: es lo que de verdad se nota en la factura. */

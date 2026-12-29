@@ -1,6 +1,6 @@
 ---
 import GuiaLayout from '../../layouts/GuiaLayout.astro';
-import { COSTE_KW_ANUAL_CON_IMPUESTOS, IMPUESTO_ELECTRICO, IVA } from '../../lib/potencia.js';
+import { COSTE_KW_ANUAL_CON_IMPUESTOS, IMPUESTO_ELECTRICO, IVA, FUENTE_PEAJES, FUENTE_CARGOS } from '../../lib/potencia.js';
 import { ELECTRODOMESTICOS } from '../../lib/electrodomesticos.js';
 import { DESCUENTOS } from '../../lib/bono-social.js';
 
@@ -227,8 +227,7 @@ const standbyEuros = standbyKwh * 0.19;
     <h2>Fuentes y supuestos</h2>
     <ul>
       <li>
-        Precio de la potencia: peajes de la CNMC (BOE-A-2025-26348) y cargos del Ministerio
-        (BOE-A-2025-26705), más impuesto eléctrico e IVA vigentes.
+        Precio de la potencia: peajes de la {FUENTE_PEAJES} y cargos de la {FUENTE_CARGOS}, más impuesto eléctrico e IVA vigentes.
       </li>
       <li>
         Consumos por aparato: valores típicos del catálogo de Vatio, con el rango de cada uno indicado

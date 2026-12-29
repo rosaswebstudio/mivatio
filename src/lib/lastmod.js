@@ -33,8 +33,8 @@ const ESTATICAS = {
   '/cookies/': '2026-07-17',
   '/quienes-somos/': '2026-10-07',
   '/contacto/': '2026-10-07',
-  '/bono-social/': '2026-08-06',
-  '/calculadora-potencia/': '2026-08-06',
+  '/bono-social/': '2026-12-29',
+  '/calculadora-potencia/': '2026-12-29',
 };
 
 // Rutas cuyo contenido se recalcula en cada build con el precio del día.
