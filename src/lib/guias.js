@@ -21,11 +21,11 @@ export const GUIAS = [
     tema: 'Factura',
     titulo: 'Cómo leer la factura de la luz sin perderte',
     description:
-      'Qué es cada línea de la factura: término de potencia, término de energía, peajes, cargos, impuesto eléctrico, alquiler del contador e IVA, con las cifras oficiales de 2026.',
+      'Qué es cada línea de la factura: término de potencia, término de energía, peajes, cargos, impuesto eléctrico, alquiler del contador e IVA, con las cifras oficiales vigentes.',
     resumen:
       'Línea por línea, qué parte de tu factura depende de ti, cuál fija el Gobierno y cuál pone tu comercializadora.',
     minutos: 10,
-    actualizada: '2026-08-12',
+    actualizada: '2026-12-29',
   },
   {
     slug: 'punta-llano-valle',
@@ -36,7 +36,7 @@ export const GUIAS = [
     resumen:
       'El horario exacto de los tres tramos, qué días no cuentan y por qué con PVPC no son la señal que debes mirar.',
     minutos: 7,
-    actualizada: '2026-08-12',
+    actualizada: '2026-12-29',
   },
   {
     slug: 'bajar-la-potencia-contratada',
@@ -47,7 +47,7 @@ export const GUIAS = [
     resumen:
       'El ahorro más grande y más olvidado de la factura: cada kW que sobra se paga entero todos los días del año.',
     minutos: 9,
-    actualizada: '2026-08-12',
+    actualizada: '2026-12-29',
   },
   {
     slug: 'bajar-la-factura-de-la-luz',
@@ -58,7 +58,7 @@ export const GUIAS = [
     resumen:
       'Qué mover primero y qué es perder el tiempo, con el euro por delante en cada caso.',
     minutos: 11,
-    actualizada: '2026-08-12',
+    actualizada: '2026-12-29',
   },
   {
     slug: 'te-ha-subido-la-factura',
@@ -69,7 +69,7 @@ export const GUIAS = [
     resumen:
       'Separar precio de consumo es el primer paso, y casi siempre el que da la respuesta.',
     minutos: 9,
-    actualizada: '2026-08-12',
+    actualizada: '2026-12-29',
   },
   {
     slug: 'cambiar-de-comercializadora',
